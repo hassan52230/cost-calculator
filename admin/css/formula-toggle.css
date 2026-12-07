@@ -1,0 +1,60 @@
+/**
+ * Formula Toggle CSS
+ * Styles for the formula hiding toggle in the admin editor
+ */
+
+/* Toggle container */
+.rgcc-toggle-container {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 5px;
+    position: relative;
+}
+
+/* Hide the checkbox */
+.rgcc-toggle-container input[type="checkbox"] {
+    opacity: 0;
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+/* Toggle label styling */
+.rgcc-toggle-container label {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: #f0f0f0;
+    color: #777;
+    transition: all 0.2s ease;
+}
+
+/* Toggle when checked */
+.rgcc-toggle-container input[type="checkbox"]:checked + label {
+    background-color: #f05050;
+    color: white;
+}
+
+/* Hover effect */
+.rgcc-toggle-container label:hover {
+    background-color: #e0e0e0;
+}
+
+.rgcc-toggle-container input[type="checkbox"]:checked + label:hover {
+    background-color: #e03030;
+}
+
+/* Formula actions layout */
+.rgcc-formula-actions {
+    display: flex;
+    align-items: center;
+}
+
+/* Make sure the formula actions buttons align properly */
+.rgcc-formula-actions button {
+    margin-left: 5px;
+} 

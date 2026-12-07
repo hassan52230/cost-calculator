@@ -1,0 +1,509 @@
+/**
+ * Cost Calculator Frontend Styles
+ */
+
+/* Container */
+.cost-calculator-container {
+    max-width: 100%;
+    margin: 0 auto 30px;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+/* Color schemes */
+.cost-calculator-scheme-light {
+    background-color: #ffffff;
+    color: #333333;
+}
+
+.cost-calculator-scheme-dark {
+    background-color: #333333;
+    color: #ffffff;
+}
+
+.cost-calculator-scheme-blue {
+    background-color: #f0f8ff;
+    color: #333333;
+}
+
+.cost-calculator-scheme-green {
+    background-color: #f0fff0;
+    color: #333333;
+}
+
+/* Title */
+.cost-calculator-title {
+    margin: 0 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.cost-calculator-scheme-dark .cost-calculator-title {
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Form */
+.cost-calculator-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Fields container */
+.cost-calculator-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Layout styles */
+.cost-calculator-layout-horizontal .cost-calculator-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+/* Field */
+.cost-calculator-field {
+    margin-bottom: 15px;
+}
+
+.cost-calculator-field label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+/* Inputs */
+.cost-calculator-input,
+.cost-calculator-select,
+.cost-calculator-textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: #fff;
+    color: #333;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.cost-calculator-scheme-dark .cost-calculator-input,
+.cost-calculator-scheme-dark .cost-calculator-select,
+.cost-calculator-scheme-dark .cost-calculator-textarea {
+    background-color: #444;
+    border-color: #555;
+    color: #fff;
+}
+
+.cost-calculator-input:focus,
+.cost-calculator-select:focus,
+.cost-calculator-textarea:focus {
+    outline: none;
+    border-color: #007cba;
+    box-shadow: 0 0 0 1px #007cba;
+}
+
+/* Radio and checkbox */
+.cost-calculator-radio-group,
+.cost-calculator-checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cost-calculator-radio-option,
+.cost-calculator-checkbox-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cost-calculator-radio-option label,
+.cost-calculator-checkbox-option label {
+    margin-bottom: 0;
+    font-weight: normal;
+}
+
+/* Range slider */
+.cost-calculator-range-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cost-calculator-range {
+    flex: 1;
+}
+
+.cost-calculator-range-value {
+    min-width: 40px;
+    text-align: right;
+    font-weight: 500;
+}
+
+/* Total */
+.cost-calculator-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding: 15px;
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+}
+
+.cost-calculator-scheme-dark .cost-calculator-total {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.cost-calculator-total-label {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.cost-calculator-total-value {
+    font-weight: 700;
+    font-size: 18px;
+}
+
+/* Actions */
+.cost-calculator-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.cost-calculator-reset,
+.cost-calculator-submit {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.cost-calculator-reset {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.cost-calculator-submit {
+    background-color: #007cba;
+    color: #fff;
+}
+
+.cost-calculator-scheme-dark .cost-calculator-reset {
+    background-color: #555;
+    color: #fff;
+}
+
+.cost-calculator-scheme-dark .cost-calculator-submit {
+    background-color: #0073aa;
+}
+
+.cost-calculator-reset:hover {
+    background-color: #e0e0e0;
+}
+
+.cost-calculator-submit:hover {
+    background-color: #006ba1;
+}
+
+/* Error message */
+.cost-calculator-error {
+    padding: 10px 15px;
+    background-color: #f8d7da;
+    color: #721c24;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .cost-calculator-layout-horizontal .cost-calculator-fields {
+        grid-template-columns: 1fr;
+    }
+    
+    .cost-calculator-total {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+    
+    .cost-calculator-actions {
+        flex-direction: column;
+    }
+    
+    .cost-calculator-reset,
+    .cost-calculator-submit {
+        width: 100%;
+    }
+}
+
+#calculator-fields {
+    min-height: 100px;
+    border: 2px dashed #ccc;
+    padding: 10px;
+    background: #f9f9f9;
+}
+.ui-state-highlight {
+    background: #e0e0e0;
+    height: 40px;
+    margin: 5px 0;
+}
+.cost-calculator-field-item {
+    background: white;
+    padding: 10px;
+    border: 1px solid #ddd;
+    margin-bottom: 5px;
+    cursor: grab;
+}
+.cost-calculator-field-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.cost-calculator-field-actions span {
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+/**
+ * Cost Calculator - Main Admin Styles
+ */
+
+/* General Styles */
+.cost-calculator-admin {
+    margin: 20px 0;
+}
+
+.cost-calculator-admin .wp-heading-inline {
+    display: inline-block;
+    margin-right: 10px;
+}
+
+/* Empty State */
+.cost-calculator-empty {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 30px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.cost-calculator-empty p {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+/* Calculators Table */
+.cost-calculator-table {
+    margin-top: 20px;
+}
+
+.cost-calculator-table .column-id {
+    width: 60px;
+}
+
+.cost-calculator-table .column-name {
+    width: 25%;
+}
+
+.cost-calculator-table .column-template {
+    width: 15%;
+}
+
+.cost-calculator-table .column-shortcode {
+    width: 30%;
+}
+
+.cost-calculator-table .column-date {
+    width: 15%;
+}
+
+.cost-calculator-table .column-actions {
+    width: 15%;
+    text-align: right;
+}
+
+/* Shortcode Input */
+.cost-calculator-shortcode-input {
+    width: 80%;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 5px;
+    font-family: monospace;
+}
+
+.cost-calculator-copy-shortcode {
+    margin-left: 5px !important;
+}
+
+/* Action Buttons */
+.cost-calculator-table .button {
+    margin-right: 5px;
+}
+
+.cost-calculator-table .button:last-child {
+    margin-right: 0;
+}
+
+/* .cost-calculator-delete {
+    color: #a00 !important;
+    border-color: #a00 !important;
+} */
+
+/* .cost-calculator-delete:hover {
+    color: #dc3232 !important;
+    border-color: #dc3232 !important;
+} */
+
+/* .cost-calculator-delete .dashicons {
+    margin-top: 3px;
+} */
+
+/* Responsive */
+@media screen and (max-width: 782px) {
+    .cost-calculator-table .column-id,
+    .cost-calculator-table .column-template,
+    .cost-calculator-table .column-date {
+        display: none;
+    }
+    
+    .cost-calculator-table .column-name,
+    .cost-calculator-table .column-shortcode,
+    .cost-calculator-table .column-actions {
+        width: auto;
+    }
+    
+    .cost-calculator-shortcode-input {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+    
+    .cost-calculator-copy-shortcode {
+        margin-left: 0 !important;
+    }
+}
+
+/* PDF Container */
+.cost-calculator-pdf-container {
+    text-align: center;
+    margin: 35px auto 25px;
+    display: flex;
+    justify-content: center;
+}
+
+/* PDF Download Button */
+.cost-calculator-pdf-download {
+    background: linear-gradient(135deg, #34c759 0%, #2eb653 100%);
+    color: white;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(52, 199, 89, 0.3);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.cost-calculator-pdf-download:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #2eb653 0%, #34c759 100%);
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.3s ease;
+}
+
+.cost-calculator-pdf-download:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(52, 199, 89, 0.4);
+}
+
+.cost-calculator-pdf-download:hover:before {
+    opacity: 1;
+}
+
+.cost-calculator-pdf-download:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 8px rgba(52, 199, 89, 0.3);
+}
+
+.cost-calculator-pdf-download i,
+.cost-calculator-pdf-download .dashicons {
+    margin-right: 10px;
+    font-size: 20px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* PDF Button in different color schemes */
+.cost-calculator-scheme-dark .cost-calculator-pdf-download {
+    background: linear-gradient(135deg, #666 0%, #444 100%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.cost-calculator-scheme-dark .cost-calculator-pdf-download:before {
+    background: linear-gradient(135deg, #555 0%, #333 100%);
+}
+
+.cost-calculator-scheme-dark .cost-calculator-pdf-download:hover {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+.cost-calculator-scheme-blue .cost-calculator-pdf-download {
+    background: linear-gradient(135deg, #2e8ece 0%, #1a6ca9 100%);
+    box-shadow: 0 4px 12px rgba(46, 142, 206, 0.3);
+}
+
+.cost-calculator-scheme-blue .cost-calculator-pdf-download:before {
+    background: linear-gradient(135deg, #1a6ca9 0%, #2e8ece 100%);
+}
+
+.cost-calculator-scheme-blue .cost-calculator-pdf-download:hover {
+    box-shadow: 0 6px 15px rgba(46, 142, 206, 0.4);
+}
+
+/* Make PDF button responsive */
+@media screen and (max-width: 480px) {
+    .cost-calculator-pdf-download {
+        padding: 12px 20px;
+        font-size: 15px;
+        width: 100%;
+        max-width: 280px;
+    }
+}

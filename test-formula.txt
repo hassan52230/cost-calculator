@@ -1,0 +1,25 @@
+Recommended Formula Format for Nested If Conditions:
+
+if ({field_dropdown_1} == 0) { 
+  if ({field_number_2} > 375000) { 
+    ({field_number_2} - 375000) * 0.09 
+  } else { 
+    {field_number_2} 
+  } 
+} else { 
+  {field_number_2} * 0.09
+}
+
+Alternative "Flattened" Format:
+
+if ({field_dropdown_1} != 0) {
+  {field_number_2} * 0.09
+} else if ({field_number_2} > 375000) {
+  ({field_number_2} - 375000) * 0.09
+} else {
+  {field_number_2}
+}
+
+Simple One-Line Format (might work with improved parser):
+
+if ({field_dropdown_1} == 0) { if ({field_number_2} > 375000) { ({field_number_2} - 375000) * 0.09 } else { {field_number_2} } } else { {field_number_2} * 0.09 } 

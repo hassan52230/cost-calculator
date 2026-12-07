@@ -1,0 +1,12 @@
+# Editor / OS
+.cursor/
+.DS_Store
+._*
+
+# Backup and scratch copies
+*.bak
+*.bak.old
+*.backup
+*.filtered
+*.fixed
+*.new

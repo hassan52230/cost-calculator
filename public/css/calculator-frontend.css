@@ -1,0 +1,1358 @@
+/**
+ * Cost Calculator - Frontend Styles
+ */
+
+/* Container */
+.rgcc-calculator-container {
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    padding: 30px;
+    background-color: white;
+    /* border-radius: 8px; */
+    overflow: visible; /* Allow components to be visible */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    color: #333;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.rgcc-calculator-wrapper {
+    width: 100%;
+    position: relative;
+}
+
+.rgcc-calculator-columns {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.rgcc-calculator-left-column {
+    flex: 1;
+    min-width: 0;
+}
+
+.rgcc-calculator-right-column {
+    width: 300px;
+    background-color: #f2f7ff;
+    padding: 20px;
+    display: none; /* Hidden by default, shown in desktop view */
+}
+
+.rgcc-calculator-wrapper.desktop-view .rgcc-calculator-right-column {
+    display: block;
+}
+
+.rgcc-calculator-content {
+    padding: 0;
+    position: relative;
+}
+
+.rgcc-calculator-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    /* padding-left: 5px; */
+    display: inline-block;
+    border-bottom: 1px solid #eee;
+    border-radius: 110px 25px / 3px 2px;
+    padding-bottom: 10px;
+}
+
+.rgcc-calculator-title ::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: lightgray;
+    border-radius: 110px 25px / 3px 2px;
+    margin-top: 5px;
+}
+
+.rgcc-calculator-description {
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+}
+
+/* Fields Container */
+.rgcc-fields-container {
+    margin-bottom: 25px;
+}
+
+.rgcc-field-wrapper {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.rgcc-field-wrapper:last-child {
+    border-bottom: none;
+}
+
+.rgcc-field-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+.rgcc-required {
+    color: #e74c3c;
+    margin-left: 3px;
+}
+
+.rgcc-field-description {
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #777;
+}
+
+/* Input fields */
+.rgcc-text-field,
+.rgcc-number-field,
+.rgcc-dropdown-field {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #333;
+    background-color: #fff;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.rgcc-text-field:focus,
+.rgcc-number-field:focus,
+.rgcc-dropdown-field:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05), 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+/* Radio and Checkbox options */
+.rgcc-radio-group,
+.rgcc-checkbox-group {
+    margin-top: 5px;
+}
+
+.rgcc-radio-option,
+.rgcc-checkbox-option {
+    /* margin-bottom: 8px; */
+}
+
+.rgcc-radio-option label,
+.rgcc-checkbox-option label {
+    display: inline-flex;
+    align-items: center;
+    font-weight: normal;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.rgcc-radio-option input,
+.rgcc-checkbox-option input {
+    /* margin-right: 8px; */
+}
+
+/* Range slider */
+.rgcc-range-container {
+    display: flex;
+    align-items: center;
+}
+
+.rgcc-range-field {
+    flex: 1;
+    height: 6px;
+    background-color: #e9ecef;
+    border-radius: 3px;
+    appearance: none;
+}
+
+.rgcc-range-field::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background-color: #007bff;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.rgcc-range-field::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background-color: #007bff;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.rgcc-range-value {
+    min-width: 20px;
+    /* padding: 6px 8px;
+    margin-left: 15px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    text-align: center;
+    background-color: #fff; */
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Switch */
+.rgcc-switch-container {
+    display: flex;
+    align-items: center;
+}
+
+.rgcc-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+    margin-right: 10px;
+}
+
+.rgcc-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.rgcc-switch-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 24px;
+}
+
+.rgcc-switch-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+.rgcc-switch input:checked + .rgcc-switch-slider {
+    background-color: #2196F3;
+}
+
+.rgcc-switch input:focus + .rgcc-switch-slider {
+    box-shadow: 0 0 1px #2196F3;
+}
+
+.rgcc-switch input:checked + .rgcc-switch-slider:before {
+    transform: translateX(26px);
+}
+
+.rgcc-switch-labels {
+    display: flex;
+    font-size: 14px;
+}
+
+.rgcc-switch-on,
+.rgcc-switch-off {
+    margin-right: 8px;
+}
+
+/* Result container */
+.rgcc-result-container {
+    padding: 15px;
+    background-color: #f2f7ff;
+    border-radius: 6px;
+    margin-top: 20px;
+}
+
+.rgcc-result-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.rgcc-result-label {
+    color: #555;
+}
+
+.rgcc-result-value {
+    color: #007bff;
+    background-color: #e6f4ff;
+    padding: 8px 15px;
+    border-radius: 4px;
+    min-width: 100px;
+    text-align: right;
+}
+
+/* Error messages */
+.rgcc-error {
+    padding: 10px 15px;
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+/* Mobile view */
+.rgcc-calculator-wrapper.mobile-view {
+    max-width: 100%;
+}
+
+.rgcc-calculator-wrapper.mobile-view .rgcc-calculator-content {
+    padding: 15px;
+}
+
+.rgcc-calculator-wrapper.mobile-view .rgcc-calculator-title {
+    font-size: 20px;
+}
+
+.rgcc-calculator-wrapper.mobile-view .rgcc-result-total {
+    font-size: 16px;
+}
+
+.rgcc-calculator-wrapper.mobile-view .rgcc-result-value {
+    padding: 6px 12px;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .rgcc-calculator-wrapper.desktop-view .rgcc-calculator-right-column {
+        display: none;
+    }
+    
+    .rgcc-calculator-left-column {
+        width: 100%;
+    }
+}
+
+/* Preview Columns Layout */
+.rgcc-preview-columns {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between; /* Space between columns */
+    align-items: flex-start;
+    gap: 30px;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+}
+
+/* Left column - field container */
+.rgcc-preview-left-column {
+    flex: 0 1 auto; /* Don't grow but can shrink */
+    width: calc(50% - 15px); /* 60% width minus half the gap */
+    min-width: 300px;
+    max-width: 650px;
+}
+
+/* Right column - summary container */
+.rgcc-preview-right-column {
+    flex: 0 0 auto;
+    width: 53%;
+    max-width: 350px;
+    margin-left: -8px;
+}
+
+/* Calculator Form */
+.rgcc-preview-container {
+    background-color: white;
+    /* border-radius: 6px; */
+    padding: 20px;
+    /* box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); */
+    width: 100%;
+    box-sizing: border-box; /* Ensure padding is included in width */
+    position: relative;
+    z-index: 1; /* Proper stacking */
+}
+
+.rgcc-preview-item {
+    /* margin-bottom: 20px; */
+    padding-bottom: 15px;
+    /* border-bottom: 1px solid #eee; */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.rgcc-preview-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.rgcc-preview-item label {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+}
+
+.rgcc-required-mark {
+    color: #e74c3c;
+    margin-left: 3px;
+}
+
+.rgcc-preview-field-desc {
+    /* margin-bottom: 8px; */
+    font-size: 12px;
+    color: darkgray;
+}
+
+/* Input fields */
+.rgcc-preview-field {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    color: #333;
+    background-color: #fff;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+    transition: border-color 0.15s ease-in-out;
+    height: 42px;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.rgcc-preview-field:focus {
+    outline: none;
+    border-color: #2c5cc5;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05), 0 0 0 3px rgba(44, 92, 197, 0.1);
+}
+
+/* Radio and Checkbox options */
+.rgcc-radio-group,
+.rgcc-checkbox-group {
+    margin-top: 5px;
+}
+
+.rgcc-radio-option,
+.rgcc-checkbox-option {
+    /* margin-bottom: 8px; */
+}
+
+.rgcc-radio-option label,
+.rgcc-checkbox-option label {
+    display: inline-flex;
+    align-items: center;
+    font-weight: normal;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.rgcc-radio-option input,
+.rgcc-checkbox-option input {
+    /* margin-right: 8px; */
+}
+
+/* Range slider container */
+.rgcc-range-slider-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+/* Base Slider */
+.rgcc-range-slider {
+    padding: 10px 0px 10px 0px !important; 
+    border: none;
+    flex: 1;
+    height: 8px;
+    border-radius: 4px;
+    appearance: none;
+    outline: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    box-sizing: border-box;
+    max-width: 100%;
+    width: 100%;
+    border-radius: 20px;
+    background: linear-gradient(to right, rgb(25, 123, 255) 0%, rgb(25, 123, 255) 0%, rgba(17, 17, 17, 0.05) 0%, rgba(17, 17, 17, 0.05) 100%);
+}
+
+/* WebKit (Chrome, Safari) */
+.rgcc-range-slider::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 4px;
+}
+
+/* Thumb (Circular Handle) */
+.rgcc-range-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background-color: white;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    margin-top: -6px;
+}
+
+/* Mozilla Firefox */
+.rgcc-range-slider::-moz-range-track {
+    height: 8px;
+    border-radius: 4px;
+}
+
+.rgcc-range-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background-color: white;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Switch */
+/* Switch Container */
+.rgcc-switch {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Toggle Switch */
+.rgcc-switch-toggle {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 26px;
+    cursor: pointer;
+}
+
+/* Hide Default Checkbox */
+.rgcc-switch-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* Switch Slider */
+.rgcc-switch-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #d1d5db;
+    transition: all 0.3s ease;
+    border-radius: 50px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Slider Knob */
+.rgcc-switch-slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: all 0.3s ease;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Checked State */
+.rgcc-switch-toggle input:checked + .rgcc-switch-slider {
+    background-color: #25a56a; /* Modern green color */
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Move Knob on Checked */
+.rgcc-switch-toggle input:checked + .rgcc-switch-slider:before {
+    transform: translateX(26px);
+}
+
+/* Focus State */
+.rgcc-switch-toggle input:focus + .rgcc-switch-slider {
+    box-shadow: 0 0 4px rgba(37, 165, 106, 0.5);
+}
+
+/* Labels */
+.rgcc-switch-labels {
+    display: flex;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+}
+
+.rgcc-switch-on {
+    color: #25a56a;
+    font-weight: bold;
+}
+
+.rgcc-switch-off {
+    color: #777;
+}
+
+
+/* Summary Container */
+.rgcc-summary-container {
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    color: rgb(255, 255, 255);
+    background: rgb(25, 46, 75);
+    /* background: linear-gradient(to bottom, rgb(25, 46, 75), rgb(15, 30, 50)) !important; */
+    border-radius: 10px;
+    position: sticky;
+    top: 40px;
+    bottom: 40px;
+    box-shadow: 0 4px 16px rgba(25, 46, 75, 0.2);
+
+}
+
+.rgcc-summary-header {
+    /* display: flex; */
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    /* border-bottom: 1px solid #eee; */
+    text-align: center;
+    display: inline-block;
+    border-bottom: 1px solid rgb(40, 70, 110);
+    border-radius: 110px 25px / 3px 2px;
+    padding-bottom: 10px;
+    /* background: linear-gradient(to bottom, rgb(25, 46, 75), rgb(15, 30, 50)); */
+}
+
+
+/* .rgcc-summary-header h3::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: lightgray;
+    border-radius: 110px 25px / 3px 2px;
+    margin-top: 5px;
+} */
+
+.rgcc-summary-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+
+}
+
+.rgcc-summary-toggle {
+    background: none;
+    border: none;
+    color: #2c5cc5;
+    cursor: pointer;
+    padding: 5px;
+    font-size: 16px;
+}
+
+.rgcc-summary-toggle:hover {
+    color: #1a4aad;
+}
+
+.rgcc-summary-table {
+    padding: 10px;
+    background-color: rgb(40, 70, 110);
+}
+
+.rgcc-summary-table-header {
+    display: flex;
+    /* background-color: #f7f7f7; */
+    /* background-color: rgb(25, 46, 75); */
+    /* background: linear-gradient(to bottom, rgb(25, 46, 75), rgb(15, 30, 50)); */
+    font-weight: 600;
+    border-radius: 0;
+    padding: 12px 15px;
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.rgcc-summary-table-body {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.rgcc-summary-row {
+    display: flex;
+    padding: 12px 12px;
+    /* border-bottom: 1px solid #eee; */
+    font-size: 14px;
+}
+
+.rgcc-summary-row:last-child {
+    border-bottom: none;
+}
+
+.rgcc-summary-name,
+.rgcc-summary-label {
+    flex: 1;
+    color: white;
+    min-width: 0;
+}
+
+.rgcc-summary-description {
+    flex: 1;
+    font-size: 12px;
+    color: #666;
+    padding: 0 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rgcc-summary-total {
+    width: 80px;
+    text-align: right;
+    font-weight: 500;
+    color: White;
+}
+
+/* Formula Results */
+.rgcc-formula-results {
+    /* border-top: 1px solid #eee; */
+    margin-top: 0;
+    padding: 0px 25px;
+}
+
+.rgcc-formula-result {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    margin-bottom: 0;
+    border-bottom: 1px solid rgb(40, 70, 110);
+    font-size: 14px;
+}
+
+/* .rgcc-formula-result:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.rgcc-formula-result:last-child .rgcc-formula-value {
+    color: white;
+    font-weight: 400;
+}
+
+.rgcc-formula-result:last-child .rgcc-formula-name {
+    font-weight: 800;
+} */
+
+.rgcc-formula-name {
+    font-weight: 500;
+}
+
+.rgcc-formula-value,
+.rgcc-formula-result-value {
+    font-size: 16px;
+    font-weight: 400;
+    color: white;
+    text-align: right;
+}
+
+/* Make summary total display as $0.00 to match image */
+/* .rgcc-formula-result:last-child .rgcc-formula-value:before {
+    content: "$";
+} */
+
+/* Summary Actions */
+.rgcc-summary-actions {
+    padding: 12px;
+    text-align: center;
+    /* border-top: 1px solid #eee; */
+}
+
+.rgcc-pdf-download {
+    border-radius: 4px;
+    padding: 10px 18px; 
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    cursor: pointer;
+
+
+    border-color: rgba(0, 0, 0, 0);
+    line-height: 1.32;
+    color: rgb(255, 255, 255);
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 15px;
+    background-color: rgb(25, 123, 255);
+    border-width: 2px;
+    min-width: 100%;
+    margin-top: 8px;
+}
+
+.rgcc-pdf-download i {
+    margin-right: 6px;
+}
+
+.rgcc-pdf-download:hover {
+    background-color: rgb(77, 153, 255)
+}
+
+.rgcc-demo-label {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .rgcc-preview-columns {
+        flex-direction: column;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    
+    .rgcc-preview-left-column,
+    .rgcc-preview-right-column {
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .rgcc-calculator-container {
+        padding: 15px;
+    }
+    
+    /* Adjust padding for mobile */
+    .rgcc-preview-container, 
+    .rgcc-summary-container {
+        padding: 15px;
+    }
+    
+    .rgcc-summary-header,
+    .rgcc-summary-table-header,
+    .rgcc-summary-row,
+    .rgcc-formula-results {
+        padding: 10px 15px;
+    }
+    
+    .rgcc-summary-actions {
+        padding: 15px;
+    }
+    
+    /* Make the formula results more compact on mobile */
+    .rgcc-formula-result {
+        padding: 8px 0;
+    }
+    
+    .rgcc-calculator-title {
+        font-size: 20px;
+    }
+}
+
+/* Additional fixes for very small screens */
+@media (max-width: 480px) {
+    .rgcc-calculator-container {
+        padding: 10px;
+    }
+    
+    .rgcc-preview-container, 
+    .rgcc-summary-container {
+        padding: 10px;
+    }
+    
+    .rgcc-calculator-title {
+        font-size: 20px;
+    }
+    
+    /* Adjust font sizes for better mobile experience */
+    .rgcc-formula-value,
+    .rgcc-formula-result-value {
+        font-size: 14px;
+    }
+    
+    .rgcc-summary-total {
+        width: 70px;
+    }
+}
+
+/* Formula highlight animation */
+@keyframes highlight-fade {
+    0% {
+        background-color: rgba(44, 92, 197, 0.3);
+    }
+    100% {
+        background-color: transparent;
+    }
+}
+
+.rgcc-highlight-value {
+    animation: highlight-fade 1s ease-out;
+}
+
+/* Total line styling */
+.rgcc-formula-result[data-formula-id="2"] .rgcc-formula-name,
+.rgcc-formula-result[data-formula-id="2"] .rgcc-formula-value {
+    font-weight: 400;
+    color: white;
+}
+
+/* Fix for formula result display */
+.rgcc-formula-result {
+    padding: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgb(40, 70, 110);
+}
+
+.rgcc-formula-name,
+.rgcc-formula-result-name {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.rgcc-formula-debug {
+    font-size: 0.8em;
+    color: #777;
+    margin-top: 5px;
+    font-family: monospace;
+}
+
+.rgcc-debug-toggle {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 0.8em;
+    color: #555;
+    margin-top: 10px;
+}
+
+.rgcc-debug-toggle:hover {
+    background: #eee;
+}
+
+/* Ensure icons are properly styled */
+.fas {
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+}
+
+/* Make sure colors match exactly with image */
+:root {
+    --primary-color: #2c5cc5;
+    --primary-color-hover: #1a4aad;
+    --background-color: #fff;
+    --border-color: #eee;
+    --text-color: #333;
+    --text-color-light: #666;
+}
+
+/* Make sure the containers don't overflow */
+.rgcc-preview-container, 
+.rgcc-summary-container {
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Ensure all form elements stay within bounds */
+.rgcc-preview-field {
+    box-sizing: border-box;
+    max-width: 100%;
+    width: 100%;
+}
+
+/* Container spacing */
+.rgcc-preview-container, 
+.rgcc-summary-container {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* Reset conflicting styles that might cause overlap */
+.rgcc-formula-result {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    margin-bottom: 0;
+    border-bottom: 1px solid rgb(40, 70, 110);
+    font-size: 14px;
+}
+
+/* Fix responsive layout at exactly the size where overlap might occur */
+@media (min-width: 769px) and (max-width: 991px) {
+    .rgcc-preview-left-column {
+        width: calc(55% - 15px);
+    }
+    
+    .rgcc-preview-right-column {
+        width: 45%;
+    }
+    
+    .rgcc-calculator-container {
+        padding: 20px;
+    }
+}
+
+/* Fix previous conflicting styles */
+.rgcc-summary-container {
+    /* background-color: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); */
+
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    color: rgb(255, 255, 255);
+    background: rgb(25, 46, 75);
+    border-radius: 16px;
+    position: sticky;
+    top: 40px;
+    bottom: 40px;
+}
+
+/* Modal Styles */
+.rgcc-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.rgcc-modal-container {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 520px; /* Increased width to accommodate the new layout */
+    padding: 0;
+    position: relative;
+    animation: rgcc-modal-appear 0.3s ease-out;
+}
+
+@keyframes rgcc-modal-appear {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.rgcc-modal-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rgcc-modal-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+    color: #333;
+}
+
+.rgcc-modal-close {
+    background: none;
+    border: none;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    color: #999;
+    padding: 0;
+    margin: 0;
+}
+
+.rgcc-modal-close:hover {
+    color: #333;
+}
+
+.rgcc-modal-body {
+    padding: 20px;
+}
+
+.rgcc-modal-footer {
+    padding: 15px 20px;
+    border-top: 1px solid #eee;
+    text-align: right;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Form in modal */
+.rgcc-email-form {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.rgcc-form-group {
+    margin-bottom: 15px;
+}
+
+.rgcc-form-label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.rgcc-form-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.rgcc-form-input:focus {
+    outline: none;
+    border-color: #2c5cc5;
+    box-shadow: 0 0 0 3px rgba(44, 92, 197, 0.1);
+}
+
+.rgcc-form-button {
+    background-color: #2c5cc5;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: inline-block;
+}
+
+.rgcc-form-button:hover {
+    background-color: #1a4aad;
+}
+
+.rgcc-form-button:disabled {
+    background-color: #99b3e6;
+    cursor: not-allowed;
+}
+
+.rgcc-cancel-button {
+    background-color: #f5f5f5;
+    color: #333;
+    border: 1px solid #ddd;
+    margin-right: 10px;
+}
+
+.rgcc-cancel-button:hover {
+    background-color: #e9e9e9;
+}
+
+.rgcc-form-message {
+    display: none;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.rgcc-form-success {
+    display: block;
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.rgcc-form-error {
+    display: block;
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Options container styles */
+.rgcc-options-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.rgcc-option {
+    flex: 1;
+    min-width: 200px;
+    padding: 15px;
+    border-radius: 5px;
+    border: 1px solid #eee;
+    background-color: #f9f9f9;
+    transition: all 0.2s ease;
+}
+
+.rgcc-option:hover {
+    background-color: #f4f8ff;
+    border-color: #d1e1ff;
+}
+
+.rgcc-option h4 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: #2c5cc5;
+}
+
+/* Loading spinner */
+.rgcc-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: rgcc-spin 1s linear infinite;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+@keyframes rgcc-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive modal */
+@media (max-width: 768px) {
+    .rgcc-modal-container {
+        max-width: 95%;
+        margin: 0 10px;
+    }
+    
+    .rgcc-options-container {
+        flex-direction: column;
+    }
+    
+    .rgcc-modal-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .rgcc-modal-footer button {
+        margin-bottom: 10px;
+    }
+    
+    .rgcc-modal-footer div {
+        text-align: center;
+    }
+}
+
+/* Field validation styles */
+.rgcc-field-error {
+    border: 2px solid #ff4c4c !important;
+    background-color: rgba(255, 76, 76, 0.05);
+}
+
+.rgcc-wrapper-error {
+    padding: 10px;
+    border: 2px solid #ff4c4c;
+    border-radius: 5px;
+    background-color: rgba(255, 76, 76, 0.05);
+}
+
+.rgcc-error-message {
+    color: #ff4c4c;
+    font-size: 14px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    font-weight: 500;
+    animation: errorFadeIn 0.3s ease-in-out;
+}
+
+@keyframes errorFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Focused fields with errors */
+.rgcc-field-error:focus {
+    box-shadow: 0 0 0 3px rgba(255, 76, 76, 0.3);
+    outline: none;
+}
+
+/* Validation styles for specific field types */
+/* Range slider with error */
+.rgcc-range-slider-container .rgcc-field-error {
+    accent-color: #ff4c4c;
+}
+
+/* Error state for switch */
+.rgcc-switch .rgcc-field-error + .rgcc-switch-slider {
+    background-color: #ff4c4c;
+}
+
+/* Error state for radio buttons and checkboxes */
+.rgcc-radio-group.rgcc-wrapper-error label, 
+.rgcc-checkbox-group.rgcc-wrapper-error label {
+    color: #ff4c4c;
+}
+
+/* Formula highlighting feature */
+.rgcc-formula-highlight-toggle {
+    cursor: pointer;
+    margin-left: 8px;
+    opacity: 0.4;
+    transition: opacity 0.2s ease-in-out;
+    display: inline-block;
+    font-size: 14px;
+    color: #666;
+}
+
+.rgcc-formula-highlight-toggle:hover {
+    opacity: 1;
+    color: #f39c12;
+}
+
+.rgcc-formula-result.highlighted {
+    box-shadow: 0 0 0 2px #f39c12;
+    background-color: #fffcf5;
+    transition: all 0.3s ease-in-out;
+    transform: scale(1.02);
+    z-index: 2;
+}
+
+.rgcc-formula-result.highlighted .rgcc-formula-highlight-toggle {
+    opacity: 1;
+    color: #f39c12;
+}
+
+.rgcc-formula-result.faded {
+    opacity: 0.4;
+    transition: all 0.3s ease-in-out;
+    filter: grayscale(50%);
+}
+
+.rgcc-formula-result.faded:hover {
+    opacity: 0.7;
+} 

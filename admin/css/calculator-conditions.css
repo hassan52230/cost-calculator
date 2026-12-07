@@ -1,0 +1,95 @@
+/* Calculator Conditions Styles */
+
+.rgcc-conditions-container {
+  margin-top: 15px;
+  padding: 15px;
+  background: #f8f9fa;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+}
+
+.rgcc-conditions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.rgcc-conditions-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rgcc-condition-group {
+  margin-bottom: 15px;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 3px;
+}
+
+.rgcc-condition-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.rgcc-condition-field {
+  margin-right: 10px;
+  margin-bottom: 5px;
+}
+
+.rgcc-condition-action {
+  margin-left: 10px;
+}
+
+.rgcc-condition-operator {
+  display: inline-block;
+  margin: 0 10px;
+  font-weight: 600;
+}
+
+.rgcc-add-condition {
+  margin-top: 10px;
+}
+
+.rgcc-or-separator {
+  display: block;
+  text-align: center;
+  margin: 15px 0;
+  position: relative;
+}
+
+.rgcc-or-separator:before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #ddd;
+  z-index: 1;
+}
+
+.rgcc-or-separator span {
+  display: inline-block;
+  position: relative;
+  padding: 0 10px;
+  background: #f8f9fa;
+  z-index: 2;
+  font-weight: 600;
+}
+
+.rgcc-add-condition-group {
+  margin-top: 15px;
+  text-align: center;
+}
+
+/* Condition value fields */
+.rgcc-condition-value input[type="text"],
+.rgcc-condition-value input[type="number"],
+.rgcc-condition-value select {
+  width: 150px;
+} 

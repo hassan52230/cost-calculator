@@ -1,0 +1,585 @@
+/* Conditional Function Styles */
+.rgcc-function-section {
+    margin-top: 20px;
+    padding: 8px 0;
+    border-top: 1px solid #e5e5e5;
+    width: 100%;
+}
+
+.rgcc-function-section h4 {
+    margin: 0 0 10px 0;
+    color: #23282d;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+.rgcc-help-icon {
+    margin-left: 5px;
+    color: #767676;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.rgcc-help-icon:hover {
+    color: #0073aa;
+}
+
+/* Tippy JS styles for tooltips */
+.tippy-box {
+    background-color: #333;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 5px;
+    max-width: 300px !important;
+}
+
+.tippy-arrow {
+    color: #333;
+}
+
+.rgcc-function-item[data-function="if"],
+.rgcc-function-item[data-function="else"],
+.rgcc-function-item[data-function="and"],
+.rgcc-function-item[data-function="or"] {
+    background-color: #f7f7f7;
+    border-left: 4px solid #2271b1;
+}
+
+.rgcc-function-item[data-function="show"],
+.rgcc-function-item[data-function="hide"] {
+    background-color: #f7f7f7;
+    border-left: 4px solid #46b450;
+}
+
+.rgcc-function-item[data-function="equals"],
+.rgcc-function-item[data-function="not_equals"],
+.rgcc-function-item[data-function="greater_than"],
+.rgcc-function-item[data-function="less_than"],
+.rgcc-function-item[data-function="greater_equals"],
+.rgcc-function-item[data-function="less_equals"] {
+    background-color: #f7f7f7;
+    border-left: 4px solid #ffb900;
+}
+
+.rgcc-formula-actions {
+    display: flex;
+    align-items: center;
+}
+
+#rgcc-debug-formulas {
+    background-color: #f0f0f0;
+    border-color: #ccc;
+}
+
+#rgcc-debug-formulas:hover {
+    background-color: #e5e5e5;
+}
+
+/* Formula Results Styling */
+.rgcc-formula-results {
+    margin-top: 20px;
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+}
+
+.rgcc-formula-result {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    margin-bottom: 5px;
+    background: #f9f9f9;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.rgcc-formula-result:hover {
+    background: #f0f0f0;
+}
+
+.rgcc-formula-result-name {
+    font-weight: 500;
+    color: #333;
+}
+
+.rgcc-formula-result-value {
+    font-weight: 600;
+    color: #0073aa;
+    transition: all 0.3s;
+}
+
+.rgcc-highlight-value {
+    animation: highlightPulse 1s ease;
+    font-weight: bold;
+    background-color: rgba(33, 150, 243, 0.1);
+    border-radius: 4px;
+    padding: 2px 5px;
+    transition: all 0.3s ease;
+}
+
+@keyframes highlightPulse {
+    0% { background-color: rgba(33, 150, 243, 0.5); }
+    50% { background-color: rgba(33, 150, 243, 0.2); }
+    100% { background-color: rgba(33, 150, 243, 0.1); }
+}
+
+.rgcc-formula-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    margin-top: 10px;
+    background: #0073aa;
+    color: white;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.rgcc-formula-total-label {
+    font-size: 16px;
+}
+
+.rgcc-formula-total-value {
+    font-size: 18px;
+}
+
+/* Demo label for PDF button in admin */
+.rgcc-demo-label {
+    display: inline-block;
+    background-color: #f0f0f0;
+    color: #666;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 3px;
+    margin-left: 5px;
+    vertical-align: middle;
+    font-weight: normal;
+}
+
+/* Enhanced Calculator List Page Styles */
+.cost-calculator-heading {
+    margin-bottom: 15px !important;
+    font-size: 28px !important;
+    color: #23282d;
+}
+
+.add-new-button {
+    background-color: #2271b1 !important;
+    color: white !important;
+    border: none !important;
+    padding: 5px 15px !important;
+    border-radius: 4px !important;
+    font-weight: 500 !important;
+    transition: background-color 0.2s ease-in-out !important;
+}
+
+.add-new-button:hover {
+    background-color: #135e96 !important;
+}
+
+.cost-calculator-dashboard-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #e2e4e7;
+}
+
+.cost-calculator-table-container {
+    overflow-x: auto;
+}
+
+.cost-calculator-table {
+    border: none !important;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.cost-calculator-table th {
+    background-color: #f8f9fa !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    font-size: 13px !important;
+    padding: 12px 15px !important;
+    border-bottom: 2px solid #e2e4e7 !important;
+}
+
+.cost-calculator-table td {
+    padding: 15px !important;
+    vertical-align: middle !important;
+}
+
+.cost-calculator-table tr:hover {
+    background-color: #f0f7ff !important;
+}
+
+.column-id {
+    width: 60px;
+    text-align: center;
+}
+
+.column-name {
+    width: 25%;
+}
+
+.column-name a {
+    color: #2271b1;
+    font-weight: 500;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.column-name a:hover {
+    color: #135e96;
+    text-decoration: underline;
+}
+
+.column-shortcode {
+    width: 35%;
+}
+
+.cost-calculator-shortcode-input {
+    background-color: #f0f0f1 !important;
+    color: #50575e;
+    border: 1px solid #c3c4c7 !important;
+    border-radius: 4px !important;
+    padding: 5px 8px !important;
+    width: calc(100% - 60px) !important;
+    font-family: monospace;
+    font-size: 13px !important;
+}
+
+.cost-calculator-copy-shortcode {
+    margin-left: 5px !important;
+    vertical-align: middle !important;
+}
+
+.column-date {
+    width: 15%;
+    color: #666;
+}
+
+.column-actions {
+    width: 20%;
+    text-align: right;
+}
+
+.column-actions .button {
+    margin-left: 5px !important;
+    border-radius: 4px !important;
+}
+
+.column-actions .button-small {
+    padding: 2px 8px !important;
+    font-size: 12px !important;
+    line-height: 2 !important;
+}
+
+.cost-calculator-delete {
+    color: #b32d2e !important;
+    border-color: #b32d2e !important;
+}
+
+.cost-calculator-delete:hover {
+    background: #b32d2e !important;
+    color: #fff !important;
+}
+
+.cost-calculator-empty {
+    text-align: center;
+    padding: 50px 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-top: 20px;
+    border: 1px solid #e2e4e7;
+}
+
+.cost-calculator-empty-icon {
+    font-size: 60px;
+    color: #2271b1;
+    margin-bottom: 15px;
+}
+
+.cost-calculator-empty-icon .dashicons {
+    width: 60px;
+    height: 60px;
+    font-size: 60px;
+}
+
+.cost-calculator-empty h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #23282d;
+}
+
+.cost-calculator-empty p {
+    font-size: 16px;
+    margin-bottom: 25px;
+    color: #646970;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cost-calculator-empty .add-new-button {
+    font-size: 14px;
+    padding: 8px 20px !important;
+    display: inline-flex;
+    align-items: center;
+}
+
+.cost-calculator-empty .add-new-button .dashicons {
+    margin-right: 5px;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 782px) {
+    .cost-calculator-table th,
+    .cost-calculator-table td {
+        padding: 10px 8px !important;
+    }
+    
+    .column-shortcode input {
+        width: calc(100% - 35px) !important;
+    }
+}
+
+.cost-calculator-action-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.cost-calculator-action-buttons .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px !important;
+    border-radius: 4px !important;
+    transition: all 0.2s ease;
+}
+
+.cost-calculator-action-buttons .dashicons {
+    margin-right: 4px;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.cost-calculator-edit {
+    border-color: #2271b1 !important;
+    color: #2271b1 !important;
+}
+
+.cost-calculator-edit:hover {
+    background-color: #2271b1 !important;
+    color: white !important;
+}
+
+.cost-calculator-delete {
+    border-color: #b32d2e !important;
+    color: #b32d2e !important;
+}
+
+.cost-calculator-delete:hover {
+    background-color: #b32d2e !important;
+    color: white !important;
+}
+
+/* Summary table styles */
+.rgcc-summary-table {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.rgcc-summary-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr 80px;
+    border-bottom: 1px solid #eee;
+    padding: 8px 0;
+}
+
+.rgcc-summary-label {
+    font-weight: 500;
+    color: #333;
+}
+
+.rgcc-summary-description {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.rgcc-summary-total {
+    text-align: right;
+    font-weight: 500;
+}
+
+/* View toggle buttons */
+.rgcc-view-toggles {
+    display: flex;
+    align-items: center;
+}
+
+.rgcc-view-toggle {
+    background-color: #f0f0f1;
+    border: 1px solid #ddd;
+    padding: 5px 10px;
+    margin-left: 5px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.rgcc-view-toggle.active {
+    background-color: #2271b1;
+    color: white;
+    border-color: #2271b1;
+}
+
+/* Shortcode Button */
+.rgcc-shortcode-btn {
+    background-color: #f0f0f1;
+    border: 1px solid #ddd;
+    padding: 5px 12px;
+    margin-left: 10px;
+    cursor: pointer;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    color: #3c434a;
+    transition: all 0.2s ease;
+}
+
+.rgcc-shortcode-btn i {
+    margin-right: 5px;
+    color: #2271b1;
+}
+
+.rgcc-shortcode-btn:hover {
+    background-color: #e0e0e1;
+    border-color: #c3c4c7;
+}
+
+/* Shortcode Modal */
+.rgcc-shortcode-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.rgcc-shortcode-modal-content {
+    position: relative;
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    width: 80%;
+    max-width: 600px;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.rgcc-shortcode-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.rgcc-shortcode-input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    font-family: monospace;
+    font-size: 14px;
+    background-color: #f0f0f1;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+}
+
+.rgcc-shortcode-actions {
+    margin-top: 15px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.rgcc-shortcode-copy {
+    background-color: #2271b1;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    border-radius: 3px;
+    margin-left: 10px;
+}
+
+.rgcc-shortcode-copy:hover {
+    background-color: #135e96;
+}
+
+/* Add styles for formula toggle switch */
+.rgcc-toggle-container {
+    display: inline-block;
+    position: relative;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+.rgcc-toggle-container input[type="checkbox"] {
+    display: none;
+}
+
+.rgcc-toggle-container label {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    background: #f1f1f1;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    cursor: pointer;
+    text-align: center;
+    line-height: 22px;
+    color: #999;
+}
+
+.rgcc-toggle-container input[type="checkbox"]:checked + label {
+    background: #2271b1;
+    border-color: #135e96;
+    color: #fff;
+}
+
+.rgcc-formula-actions button {
+    margin-left: 5px;
+}
+
+/* Ensure the formula item header has proper alignment */
+.rgcc-formula-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rgcc-formula-reference-id {
+    color: #197bff;
+    font-weight: bold;
+    display: inline-block;
+    margin: 0 10px;
+    border: 1px dashed #197bff;
+    padding: 5px 10px;
+    border-radius: 4px;
+    background-color: rgba(25, 123, 255, 0.05);
+    font-family: monospace;
+    font-size: 14px;
+} 
